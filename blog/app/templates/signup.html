@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>signup</title>
+      <link rel="stylesheet" href="{% static 'src/output.css' %}">
+     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body  class="bg-amber-400 font-['Poppins',serif] font-normal">
+  <div class="flex justify-center items-center h-[570px]">
+ <div class="bg-amber-300 flex justify-center items-center w-[90%] h-[550px] rounded-[20px] md:w-[50%]">
+  <form action="{% url 'signup' %}" method="POST" class="flex flex-col gap-[5px] w-[100%] p-[20px] sm:w-[70%] ">
+    <h1 class="text-center mb-[10px] text-[28px] sm:text-[35px] font-extrabold">Register Here</h1>
+    {% csrf_token %}
+    <label for="{{form.username.id_for_label}}"  class="text-[18px]">Username:</label>
+    <input type="text" name="{{form.username.name}}" value="{{form.username.value}}"  class="h-[30px] w-[100%] self-center border-none rounded-[5px] pl-[5px] bg-[#fff] ">
+    {%if form.username.errors%}
+    <span>{{form.username.errors}}</span>
+    {% endif %}
+    <label for="{{form.password1.id_for_label}}"  class="text-[18px]">Password:</label>
+      <input type="password" name="{{form.password1.name}}" value="{{form.password1.value}}"  class="h-[30px] w-[100%] self-center border-none rounded-[5px] pl-[5px] bg-[#fff] ">
+    {%if form.password1.errors%}
+    <span>{{form.password1.errors}}</span>
+    {% endif %}
+    <label for="{{form.password2.id_for_label}}"  class="text-[18px]">Re-type Password:</label>
+      <input type="password" name="{{form.password2.name}}" value="{{form.password2.value}}"  class="h-[30px] w-[100%] self-center border-none rounded-[5px] pl-[5px] bg-[#fff] ">
+    {%if form.password2.errors%}
+    <span>{{form.password2.errors}}</span>
+    {% endif %}
+    <button type="submit" class="w-[100px] h-[30px] self-center mt-[20px] bg-amber-400 border-none text-[#fff] rounded-[30px]">submit</button>
+    <a href="{% url 'login' %}" target="_self"  class="no-underline text-[15px] sm:text-[18px]">Already have account?</a>
+</form>
+</div>
+</div>
+
+</body>
+</html>

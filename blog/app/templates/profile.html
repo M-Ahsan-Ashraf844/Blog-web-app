@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YoursGevoel|Profile</title>
+    <link rel="shortcut icon" href="{% static './img/favicon.webp' %}" type="image/x-icon">
+    <link rel="stylesheet" href="{% static './src/output.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="pb-10">
+    <nav class="flex justify-center h-20 bg-amber-300 text-white">
+    <div class="container w-[90%] flex justify-between items-center">
+        <div class="flex flex-row gap-2">
+            <img class="h-[80px] rounded-2xl" src="{% static './img/favicon.webp' %}" alt="feelings" >
+            <p class="content-center font-bold text-2xl">YoursGevoel</p>
+    </div>
+    <div class="flex flex-row gap-2 content-center max-sm:hidden">
+        <img src=" {% static './img/defult.jpg' %}" alt="" class="rounded-2xl" height="30" width="30">
+        <p class="font-bold content-center">{{request.user.username}}</p>
+        <a href="{% url 'logout' %}" type="button" class="flex justify-center items-center bg-amber-400 w-20 h-8 rounded-2xl cursor-pointer">Logout</a>
+    </div>
+    </div>
+</nav>
+<div class="flex justify-center mt-5">
+    <div class="w-[90%] flex justify-center bg-amber-300  max-sm:bg-amber-300  pt-15 pb-15 rounded-3xl">
+    <form action="" method="POST" enctype="multipart/form-data" class="flex w-[100%] flex-col gap-4 bg-amber p-6 rounded-2xl">
+   <div class="flex flex-col gap-1">
+     {% csrf_token %}
+     {{form.textarea.label}}
+     {{form.textarea}}
+     {{form.img.label}}
+    {{ form.img }}
+   <button type="submit" class="bg-amber-400 w-[100px] h-[40px] rounded-2xl">Submit</button>
+   </div>
+</form>
+</div>
+</div>
+<div class="mt-7 flex justify-center">
+    <div class="flex flex-wrap-reverse gap-5 container  w-[90%]">
+    <p class="text-3xl font-bold pb-3 border-b-1 border-[#d1d1d1]">POSTS</p>
+    {% for post in posts %}
+    <div class=" w-[100%] border-3 border-amber-200 rounded-2xl pt-3 pl-3 pb-3 pr-3">
+        <div class="flex flex-row gap-2 pb-3 ">
+            <img src=" {% static './img/defult.jpg' %}" alt="" class="rounded-3xl" height="50" width="50">
+            <p class="font-bold text-2xl content-center" >{{post.user}}</p>
+        </div>
+        <p class="pb-3 border-b-1 border-[#d2d2d2]">{{post.date}}</p>
+        <div class=" flex flex-col gap-2">
+            <p class="pt-2">{{post.textarea}}</p>
+            <img src="{{post.img.url}}" alt="" class="w-[100%] h-auto">
+        </div>
+        
+        <div class="mt-4 pt-2 flex flex-row justify-around text-3xl border-t-1 border-[#d2d2d2]">
+            <a href=""><i class="far fa-heart"></i></a>
+            <a href="{% url 'delete' post.id %}"><i class="fas fa-trash"></i></a>
+            <a href="{% url 'update' post.id %}"><i class="fa-solid fa-pen-to-square"></i></a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+
+<a href="{% url 'blog' %}"  class="bg-amber-400 w-30 h-10 text-white rounded-2xl fixed bottom-6 right-5 cursor-pointer flex flex-row justify-center items-center"><i class="fa-solid fa-left-long"></i></a>
+</body>
+</html>
